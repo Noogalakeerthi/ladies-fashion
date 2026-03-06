@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELA — Haute Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #f5f0e8;
+      --ink: #1a1510;
+      --gold: #c9a96e;
+      --blush: #e8d5c4;
+      --charcoal: #2d2820;
+      --warm-white: #faf7f2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+      opacity: 0.6;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 60px;
+      mix-blend-mode: normal;
+    }
+
+    nav::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(250,247,242,0.95), transparent);
+      backdrop-filter: blur(2px);
+      z-index: -1;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 48px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-actions a {
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-actions a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 160px 60px 100px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.6s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      line-height: 2;
+      color: #7a6e5f;
+      max-width: 320px;
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.8s;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 8px;
+      width: fit-content;
+      transition: gap 0.3s ease, color 0.3s ease;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 1s;
+    }
+
+    .hero-cta:hover { gap: 28px; color: var(--gold); }
+
+    .hero-cta svg { width: 20px; transition: transform 0.3s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, #e8d5c4 0%, #d4b896 40%, #c9a96e 100%);
+      z-index: 0;
+    }
+
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    /* Silhouette figure */
+    .hero-figure {
+      position: absolute;
+      bottom: 0;
+      right: 10%;
+      width: 65%;
+      height: 90%;
+      z-index: 2;
+      opacity: 0;
+      animation: riseIn 1.2s ease forwards 0.3s;
+    }
+
+    .hero-figure svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #9a8e7f;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.4s;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Marquee */
+    .marquee-wrapper {
+      background: var(--ink);
+      padding: 18px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 28s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .marquee-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Collections */
+    .collections {
+      padding: 120px 60px;
+      background: var(--warm-white);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-link {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+
+    .section-link:hover { color: var(--gold); }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .col-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--blush);
+      cursor: none;
+    }
+
+    .col-card:first-child {
+      grid-row: span 2;
+      min-height: 700px;
+    }
+
+    .col-card:not(:first-child) {
+      min-height: 340px;
+    }
+
+    .col-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.7s ease;
+    }
+
+    .col-card:hover .col-card-bg { transform: scale(1.04); }
+
+    .card-1-bg { background: linear-gradient(160deg, #d4b896, #b8906a, #8b6340); }
+    .card-2-bg { background: linear-gradient(160deg, #e8d5c4, #c9a96e); }
+    .card-3-bg { background: linear-gradient(160deg, #2d2820, #4a3f30); }
+    .card-4-bg { background: linear-gradient(160deg, #c4b5a0, #9a8270); }
+    .card-5-bg { background: linear-gradient(160deg, #1a1510, #3d3020); }
+
+    .col-card-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(255,255,255,0.1) 20px,
+        rgba(255,255,255,0.1) 21px
+      );
+    }
+
+    .col-card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(26,21,16,0.75) 0%, transparent 100%);
+      color: white;
+      transform: translateY(8px);
+      transition: transform 0.4s ease;
+    }
+
+    .col-card:hover .col-card-info { transform: translateY(0); }
+
+    .col-card-season {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .col-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .col-card-count {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+
+    /* Features row */
+    .features {
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .feature-item {
+      padding: 64px 48px;
+      border-right: 1px solid rgba(201, 169, 110, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-item:last-child { border-right: none; }
+
+    .feature-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+    }
+
+    .feature-item:hover::before { transform: scaleX(1); }
+
+    .feature-icon {
+      width: 36px; height: 36px;
+      margin-bottom: 28px;
+      color: var(--gold);
+    }
+
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .feature-desc {
+      font-size: 0.72rem;
+      line-height: 1.9;
+      color: #9a8e7f;
+      letter-spacing: 0.05em;
+    }
+
+    /* Editorial */
+    .editorial {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .editorial-visual {
+      position: relative;
+      height: 620px;
+    }
+
+    .ed-bg-block {
+      position: absolute;
+      top: 32px; left: 32px; right: -32px; bottom: -32px;
+      background: var(--blush);
+      z-index: 0;
+    }
+
+    .ed-main-block {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #c9a96e 0%, #8b6340 60%, #3d2800 100%);
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ed-main-block::after {
+      content: 'VELA';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.07);
+      letter-spacing: 0.4em;
+      position: absolute;
+    }
+
+    .ed-label {
+      position: absolute;
+      bottom: -20px;
+      right: 20px;
+      background: var(--ink);
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      z-index: 2;
+    }
+
+    .editorial-content { padding: 20px 0; }
+
+    .editorial-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .editorial-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .editorial-title em { font-style: italic; color: var(--gold); }
+
+    .editorial-body {
+      font-size: 0.75rem;
+      line-height: 2.1;
+      color: #7a6e5f;
+      letter-spacing: 0.04em;
+      margin-bottom: 40px;
+    }
+
+    .editorial-quote {
+      border-left: 2px solid var(--gold);
+      padding-left: 24px;
+      margin: 36px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 18px 36px;
+      text-decoration: none;
+      transition: background 0.3s, gap 0.3s;
+    }
+
+    .btn-primary:hover { background: var(--gold); gap: 22px; }
+
+    /* Products */
+    .products {
+      padding: 80px 60px 120px;
+      background: var(--cream);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .product-card {
+      position: relative;
+      cursor: none;
+    }
+
+    .product-img {
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .product-img-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .product-img-bg { transform: scale(1.05); }
+
+    .p1 { background: linear-gradient(160deg, #e8d5c4, #c9a96e 80%); }
+    .p2 { background: linear-gradient(160deg, #2d2820, #4a3f30 80%); }
+    .p3 { background: linear-gradient(160deg, #c4b5a0, #8b7055 80%); }
+    .p4 { background: linear-gradient(160deg, #1a1510, #3d2800 80%); }
+
+    .product-img-label {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--ink);
+      color: var(--gold);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      z-index: 2;
+    }
+
+    .product-wishlist {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(250,247,242,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .product-card:hover .product-wishlist { opacity: 1; transform: translateY(0); }
+
+    .product-wishlist svg { width: 16px; color: var(--ink); }
+
+    .product-quick-add {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 14px;
+      text-align: center;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+
+    .product-card:hover .product-quick-add { transform: translateY(0); }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-material {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9a8e7f;
+    }
+
+    .product-price {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--charcoal);
+      font-weight: 400;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: var(--charcoal);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+    }
+
+    .newsletter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .newsletter-title em { font-style: italic; color: var(--gold); }
+
+    .newsletter-sub {
+      font-size: 0.72rem;
+      line-height: 1.9;
+      color: #9a8e7f;
+      margin-top: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .newsletter-input-wrap {
+      position: relative;
+      border-bottom: 1px solid rgba(201,169,110,0.4);
+      transition: border-color 0.3s;
+    }
+
+    .newsletter-input-wrap:focus-within {
+      border-color: var(--gold);
+    }
+
+    .newsletter-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 16px 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+    }
+
+    .newsletter-input::placeholder { color: #6b6055; }
+
+    .newsletter-submit {
+      align-self: flex-start;
+      margin-top: 8px;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      cursor: none;
+      transition: background 0.3s, letter-spacing 0.3s;
+    }
+
+    .newsletter-submit:hover {
+      background: var(--cream);
+      letter-spacing: 0.4em;
+    }
+
+    .newsletter-note {
+      font-size: 0.6rem;
+      color: #6b6055;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      padding: 80px 60px 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .footer-tagline {
+      font-size: 0.7rem;
+      line-height: 1.9;
+      color: #6b6055;
+      letter-spacing: 0.05em;
+      margin-bottom: 32px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,169,110,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .footer-social a:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+    .footer-col-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      color: #9a8e7f;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 36px;
+    }
+
+    .footer-copy {
+      font-size: 0.62rem;
+      color: #4a4035;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-legal a {
+      font-size: 0.62rem;
+      color: #4a4035;
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="nav-logo">VELA</a>
+    <ul class="nav-links">
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Ready-to-Wear</a></li>
+      <li><a href="#">Couture</a></li>
+      <li><a href="#">Accessories</a></li>
+      <li><a href="#">Editorial</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#">Search</a>
+      <a href="#">Account</a>
+      <a href="#">Bag (0)</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Spring — Summer 2026</p>
+      <h1 class="hero-title">The Art of<br><em>Becoming</em></h1>
+      <p class="hero-sub">A collection born from the interplay of shadow and light — draped in silence, spoken through form.</p>
+      <a href="#" class="hero-cta">
+        Explore the Collection
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-bg"></div>
+      <div class="hero-img-overlay"></div>
+      <!-- Abstract fashion silhouette -->
+      <svg class="hero-figure" viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body silhouette stylized -->
+        <ellipse cx="200" cy="100" rx="45" ry="55" fill="rgba(26,21,16,0.15)"/>
+        <!-- Flowing dress shape -->
+        <path d="M145 155 Q160 200 155 280 Q140 380 100 520 Q80 600 90 760 L310 760 Q320 600 300 520 Q260 380 245 280 Q240 200 255 155 Z" fill="rgba(26,21,16,0.18)"/>
+        <!-- Fabric drape lines -->
+        <path d="M180 200 Q200 350 170 500 Q155 580 160 680" stroke="rgba(201,169,110,0.3)" stroke-width="1.5" fill="none"/>
+        <path d="M220 200 Q210 350 230 500 Q245 580 240 680" stroke="rgba(201,169,110,0.3)" stroke-width="1.5" fill="none"/>
+        <!-- Arms -->
+        <path d="M155 160 Q110 220 85 300 Q80 330 90 340" stroke="rgba(26,21,16,0.2)" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M245 160 Q290 220 315 300 Q320 330 310 340" stroke="rgba(26,21,16,0.2)" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- Gold accent lines -->
+        <path d="M200 155 Q185 250 190 400" stroke="rgba(201,169,110,0.5)" stroke-width="1" fill="none" stroke-dasharray="4 8"/>
+      </svg>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <!-- Doubled for seamless loop -->
+      <span class="marquee-item">New Collection<span class="marquee-dot"></span></span>
+      <span class="marquee-item">SS 2026<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Sustainable Luxury<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Paris · Milan · London<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Handcrafted Excellence<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Now Available<span class="marquee-dot"></span></span>
+      <span class="marquee-item">New Collection<span class="marquee-dot"></span></span>
+      <span class="marquee-item">SS 2026<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Sustainable Luxury<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Paris · Milan · London<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Handcrafted Excellence<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Now Available<span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- Collections -->
+  <section class="collections">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Curated for You</p>
+        <h2 class="section-title">This Season's<br><em>Selections</em></h2>
+      </div>
+      <a href="#" class="section-link">View All Collections</a>
+    </div>
+    <div class="collections-grid">
+      <div class="col-card reveal">
+        <div class="col-card-bg card-1-bg"></div>
+        <div class="col-card-pattern"></div>
+        <div class="col-card-info">
+          <p class="col-card-season">SS 2026 — Signature</p>
+          <h3 class="col-card-name">La Lumière</h3>
+          <p class="col-card-count">42 Pieces</p>
+        </div>
+      </div>
+      <div class="col-card reveal reveal-delay-1">
+        <div class="col-card-bg card-2-bg"></div>
+        <div class="col-card-pattern"></div>
+        <div class="col-card-info">
+          <p class="col-card-season">Ready-to-Wear</p>
+          <h3 class="col-card-name">Solstice</h3>
+          <p class="col-card-count">28 Pieces</p>
+        </div>
+      </div>
+      <div class="col-card reveal reveal-delay-2">
+        <div class="col-card-bg card-3-bg"></div>
+        <div class="col-card-pattern"></div>
+        <div class="col-card-info">
+          <p class="col-card-season">Evening Wear</p>
+          <h3 class="col-card-name">Nocturne</h3>
+          <p class="col-card-count">19 Pieces</p>
+        </div>
+      </div>
+      <div class="col-card reveal reveal-delay-1">
+        <div class="col-card-bg card-4-bg"></div>
+        <div class="col-card-pattern"></div>
+        <div class="col-card-info">
+          <p class="col-card-season">Accessories</p>
+          <h3 class="col-card-name">Dorée</h3>
+          <p class="col-card-count">35 Pieces</p>
+        </div>
+      </div>
+      <div class="col-card reveal reveal-delay-3">
+        <div class="col-card-bg card-5-bg"></div>
+        <div class="col-card-pattern"></div>
+        <div class="col-card-info">
+          <p class="col-card-season">Couture</p>
+          <h3 class="col-card-name">Ombre</h3>
+          <p class="col-card-count">12 Pieces</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature-item reveal">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <h3 class="feature-title">Complimentary Shipping</h3>
+      <p class="feature-desc">Every order over €250 arrives at your door with our signature packaging and care, anywhere in the world.</p>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="2"/>
+      </svg>
+      <h3 class="feature-title">Secure Payments</h3>
+      <p class="feature-desc">All transactions are protected with end-to-end encryption and handled by our trusted partners.</p>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      <h3 class="feature-title">Atelier Appointments</h3>
+      <p class="feature-desc">Visit our Paris, Milan, or London ateliers for a private styling consultation with our experts.</p>
+    </div>
+  </div>
+
+  <!-- Editorial -->
+  <section class="editorial">
+    <div class="editorial-visual reveal">
+      <div class="ed-bg-block"></div>
+      <div class="ed-main-block"></div>
+      <div class="ed-label">Editorial — Issue 12</div>
+    </div>
+    <div class="editorial-content">
+      <p class="editorial-tag reveal">The VELA Journal</p>
+      <h2 class="editorial-title reveal reveal-delay-1">Where Craft Meets<br><em>Eternity</em></h2>
+      <div class="editorial-quote reveal reveal-delay-2">"Fashion is not something that exists in dresses only. Fashion is in the sky, in the street; fashion has to do with ideas."</div>
+      <p class="editorial-body reveal reveal-delay-2">This season, we explore the tension between restraint and excess — a collection born from months spent in the archives of European textile mills, rediscovering forgotten weaves and hand-finishing techniques that have all but disappeared from modern craft.</p>
+      <a href="#" class="btn-primary reveal reveal-delay-3">
+        Read the Story
+        <svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">New Arrivals</p>
+        <h2 class="section-title">Featured<br><em>Pieces</em></h2>
+      </div>
+      <a href="#" class="section-link">Shop All</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img">
+          <div class="product-img-bg p1"></div>
+          <span class="product-img-label">New</span>
+          <div class="product-wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="product-quick-add">+ Quick Add</div>
+        </div>
+        <h3 class="product-name">The Drape Coat</h3>
+        <div class="product-meta">
+          <span class="product-material">Italian Cashmere</span>
+          <span class="product-price">€2,890</span>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          <div class="product-img-bg p2"></div>
+          <div class="product-wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="product-quick-add">+ Quick Add</div>
+        </div>
+        <h3 class="product-name">Velvet Midi Dress</h3>
+        <div class="product-meta">
+          <span class="product-material">Silk Velvet</span>
+          <span class="product-price">€1,640</span>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          <div class="product-img-bg p3"></div>
+          <span class="product-img-label">Limited</span>
+          <div class="product-wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="product-quick-add">+ Quick Add</div>
+        </div>
+        <h3 class="product-name">Structured Blazer</h3>
+        <div class="product-meta">
+          <span class="product-material">Wool Tweed</span>
+          <span class="product-price">€1,250</span>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          <div class="product-img-bg p4"></div>
+          <div class="product-wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="product-quick-add">+ Quick Add</div>
+        </div>
+        <h3 class="product-name">The Column Gown</h3>
+        <div class="product-meta">
+          <span class="product-material">Duchess Satin</span>
+          <span class="product-price">€3,400</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div>
+      <h2 class="newsletter-title reveal">Join the<br><em>Inner Circle</em></h2>
+      <p class="newsletter-sub reveal reveal-delay-1">Be the first to receive new collections, private events, and atelier invitations curated exclusively for our community.</p>
+    </div>
+    <div class="newsletter-form reveal reveal-delay-2">
+      <div class="newsletter-input-wrap">
+        <input class="newsletter-input" type="text" placeholder="Your name" />
+      </div>
+      <div class="newsletter-input-wrap">
+        <input class="newsletter-input" type="email" placeholder="Your email address" />
+      </div>
+      <button class="newsletter-submit">Subscribe →</button>
+      <p class="newsletter-note">Your privacy is sacred to us. No sharing, ever.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">VELA</div>
+        <p class="footer-tagline">Crafted with intention.<br>Worn with grace.<br>Paris · Milan · London</p>
+        <div class="footer-social">
+          <a href="#">IG</a>
+          <a href="#">FB</a>
+          <a href="#">TW</a>
+          <a href="#">PI</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="#">Collections</a></li>
+          <li><a href="#">Ready-to-Wear</a></li>
+          <li><a href="#">Couture</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Lookbook</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Services</p>
+        <ul class="footer-links">
+          <li><a href="#">Atelier Visits</a></li>
+          <li><a href="#">Personal Styling</a></li>
+          <li><a href="#">Bespoke Orders</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Alterations</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 VELA Maison de Mode. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Preferences</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button, .col-card, .product-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px';
+        cursor.style.height = '20px';
+        ring.style.width = '60px';
+        ring.style.height = '60px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '12px';
+        cursor.style.height = '12px';
+        ring.style.width = '40px';
+        ring.style.height = '40px';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
